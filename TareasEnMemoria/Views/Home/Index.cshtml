@@ -1,0 +1,35 @@
+﻿@model List<TareasEnMemoria.Models.Tarea>
+
+@{
+    ViewData["Title"] ="Lista Tareas";
+}
+
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Agregar" method="post">
+<input type="text" name="nombre" placeholder="Nueva tarea..." required>
+<button type="submit">Agregar</button>
+</form>
+
+<table border="1" cellpadding ="6" style ="margin-top:20px;">
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+
+@foreach(var tarea in Model)
+{
+<tr>
+<td>@tarea.Id</td>
+<td>@tarea.Nombre</td>
+<td>@(tarea.Completada?"Completada": "Pendiente")</td>
+<td>
+<a asp-action="CambiarEstado" asp-route-id="@tarea.Id">Cambiar estado</a>
+<a asp-action="Eliminar" asp-route-id="@tarea.Id">Eliminar</a>
+</td>
+</tr>
+}
+</table>
+
+
